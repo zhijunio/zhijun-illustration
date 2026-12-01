@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Zhijun Visual：漫画墨线、半调网点与克制配色的图像技能">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Zhijun Illustration：漫画墨线、半调网点与克制配色的图像技能">
 </p>
 
-# Zhijun Visual
+# Zhijun Illustration
 
-Zhijun Visual 是一套用于制作漫画墨线风格视觉素材的图像技能，提供三种输出：能独立讲清概念的解释图、将中文内容拆成分镜的正文插图，以及可组合到文章、演示稿和界面中的透明插画。
+Zhijun Illustration 是一套用于制作漫画墨线风格视觉素材的图像技能，提供四种输出：能独立讲清概念的解释图、将中文内容拆成分镜的正文插图、可组合到其他版面的透明插画，以及用于博客头图和分享预览的文章封面。
 
 可选角色是圆脸、黑色蓬松短发、白衬衫黑领带的标志性小人，以及胖胖的蓝色边牧。它们可以单独出现、组合出现或完全不出现；物件与装饰图不需要添加角色来维持风格。
 
@@ -21,6 +21,10 @@ Zhijun Visual 是一套用于制作漫画墨线风格视觉素材的图像技能
 ### 正文插图
 
 阅读中文文章后，先整理按文章逻辑推进的分镜 shot list，再逐镜生成独立的 16:9 白底 PNG。每镜表达一个认知重点，遵守统一的黑色漫画墨线、克制半调网点与亮蓝 `#61B2FB` 规则；小黑按内容需要出现，不作默认装饰。
+
+### 文章封面
+
+输入可以是 Markdown 文章源码或文章 URL。Markdown 会解析 front matter 标题与正文；URL 会抓取可访问页面并提取标题、正文，或在正文不足时读取摘要/description。根据实际获取的内容提炼一个主题隐喻，生成横版 PNG（默认 16:9），突出主视觉并预留标题安全区，确保缩略图可读。标题保持原文；文字生成不可靠时，先生成无字底图再用确定性排版叠加。角色按场景需要选择，并使用参考图。URL 无法访问或内容抽取不足时会说明失败，并请用户提供 Markdown 或正文，不会臆造内容。
 
 ## 视觉语言
 
@@ -61,32 +65,43 @@ Zhijun Visual 是一套用于制作漫画墨线风格视觉素材的图像技能
   <img src="./examples/project-maintenance.png" width="49%" alt="边牧协助维护项目，画面展示项目工具版本与维护事项">
 </p>
 
+### 文章封面
+
+<p align="center">
+  <img src="./examples/mise-guide-cover.png" width="80%" alt="mise 文章封面：以工具版本管理为主题的横版插画">
+</p>
+
 ## 安装
 
 将本仓库提供给支持技能安装的 Agent，或运行：
 
 ```bash
-npx skills add zhijunio/zhijun-visual
+npx skills add zhijunio/zhijun-illustration
 ```
 
-安装后按宿主要求重新加载技能，再在请求中调用 `$zhijun-visual`：
+安装后按宿主要求重新加载技能，再在请求中调用 `$zhijun-illustration`：
 
 ```text
-Use $zhijun-visual to explain how the main Agent assigns work to subagents.
+Use $zhijun-illustration to explain how the main Agent assigns work to subagents.
 Use short, exact Chinese labels.
 ```
 
 ```text
-用 $zhijun-visual 画一个小人看蓝图，边牧坐在桌旁，并使用当前项目配色。
+用 $zhijun-illustration 画一个小人看蓝图，边牧坐在桌旁，并使用当前项目配色。
 ```
 
 ```text
-用 $zhijun-visual 画一个透明背景的文件夹和几张散开的纸，不要人物或狗。
+用 $zhijun-illustration 画一个透明背景的文件夹和几张散开的纸，不要人物或狗。
 ```
 
 ```text
-用 $zhijun-visual 为这篇中文文章制作正文插图：先给出 shot list，再逐镜生成 16:9 白底 PNG。
+用 $zhijun-illustration 为这篇中文文章制作正文插图：先给出 shot list，再逐镜生成 16:9 白底 PNG。
 <粘贴文章>
+```
+
+```text
+用 `$zhijun-illustration` 根据这篇文章制作横版封面，默认 16:9 PNG。自动读取标题和正文，提炼一个视觉隐喻，并预留标题安全区。
+<粘贴 Markdown 文章源码，或提供文章 URL>
 ```
 
 ## 配置与边界

@@ -1,9 +1,9 @@
 ---
-name: zhijun-visual
+name: zhijun-illustration
 description: "制作统一漫画墨线风格的解释图与透明插画素材，可单独绘制标志性小人、边牧、两者组合，或同风格的物件与装饰元素。当用户需要概念、机制、流程、对比的完整解释画面，或可复用的排版插图时使用；不用于普通代码图表、照片处理或无关品牌视觉。"
 ---
 
-# Zhijun Visual
+# Zhijun Illustration
 
 Create raster visuals in one shared manga-ink language. Choose one output mode before generating; do not mix the production paths.
 
@@ -19,6 +19,23 @@ Use when the image must explain a concept, mechanism, workflow, comparison, or t
 - Include every essential title and label in the final bitmap, using the generator when it can render them reliably.
 - Make the relation visible through objects, paths, states, or repeated materials; labels identify the evidence but do not replace it.
 - If exact text is unreliable in the generator, generate a text-free scene and add exact labels with a deterministic layout tool. Inspect the final composite; never deliver an unlabeled base when labels are essential.
+
+### Mode D — article cover
+
+Use for a blog header image or social sharing preview when one strong editorial image should invite readers into an article. Accept either Markdown article source or an article URL as input. Read the title and body or summary, then distill one central theme into a concrete visual metaphor. Do not turn the cover into an infographic or summarize every section.
+
+- Deliver one horizontal PNG, 16:9 by default. Establish one unmistakable focal visual, a quiet title-safe area, and a clear hierarchy that remains legible as a small thumbnail.
+- Reproduce the supplied title verbatim. Never rewrite, shorten, or invent title wording. If the generator cannot render the title reliably, generate a text-free background with deliberate title space, then add the exact title using deterministic typesetting and inspect the composite.
+- Decide from the article whether to omit characters, use the person or dog from the reference, or use both. If any character appears, attach `assets/readme/hero-character.png` as the image reference, preserve its design, and make it participate in the visual metaphor.
+- Keep the shared manga-ink style and restrained palette, allowing a stronger focal composition than body illustrations. Avoid infographic structures, data panels, and excessive text.
+- Check title spelling, safe-area placement, focal hierarchy, thumbnail readability, horizontal dimensions, PNG format, and consistency with the article's central theme.
+
+### Mode D workflow — article input
+
+1. Accept Markdown source or an article URL. For Markdown, parse YAML front matter when present, use its title as the supplied title, and read the Markdown body as the article content. If front matter has no title, use the document's first top-level heading; if neither exists, report that the title is missing and ask for it. Treat any user-supplied explicit title as authoritative.
+2. For a URL, fetch the accessible article page and extract its page title plus the main article body. If the body cannot be extracted reliably, use the page's summary or meta description only when available. Do not infer missing article details from the URL or surrounding context.
+3. If the URL is inaccessible or neither a usable body nor summary/description can be extracted, explain what failed and ask the user to provide the Markdown source or article text. Do not invent a title, summary, or article content, and do not proceed as if the source was read.
+4. Based on the extracted content, identify its central theme and turn it into one concrete cover metaphor. Preserve the source title verbatim in the final cover.
 
 ### Mode C — Xiaohei article illustrations
 
@@ -42,7 +59,7 @@ Use when a character, object, or decorative illustration will be composed into a
 - Preserve native alpha when it is clean. For a chroma-key source, remove the background with the bundled `scripts/cutout.py`. Deliver a transparent PNG in either case.
 - Keep the transparent artwork as a reusable visual asset; the surrounding layout supplies the title and explanatory copy.
 
-If the destination is unclear, choose Mode A when one image must explain the idea, Mode C for article shot sequences, and Mode B when another layout will carry the explanation.
+If the destination is unclear, choose Mode A when one image must explain the idea, Mode C for article body sequences, Mode D for a blog or sharing cover, and Mode B when another layout will carry the explanation.
 
 ## Shared visual language
 
@@ -71,7 +88,7 @@ labels: exact short strings plus the evidence surface for each label
 
 Show the input, action or relation, and result. Keep one dominant focal action and no more than three major visual regions. For multiple steps, use a simple left-to-right or top-to-bottom sequence.
 
-Unless the user specifies otherwise, use a 4:3 landscape canvas at the generator's highest practical resolution for Mode A. For Mode B, use a 16:9 canvas with a clean white background. For Mode C, use a square canvas with generous transparent padding. Prefer PNG for text or transparency; WebP is suitable for opaque images when smaller files matter.
+Unless the user specifies otherwise, use a 4:3 landscape canvas at the generator's highest practical resolution for Mode A. For Mode B, use a 16:9 canvas with a clean white background. For Mode C, use 16:9 on pure white. For Mode D, use a horizontal 16:9 canvas by default. Prefer PNG for text or transparency; WebP is suitable for opaque images when smaller files matter.
 
 ### 2. Design the labels
 
@@ -238,3 +255,10 @@ For Mode B:
 - The output has real transparency, whether supplied natively or produced by clean background removal.
 - Thin details and internal halftone regions remain intact.
 - No source background, fringe, shadow, or border artifact remains.
+
+For Mode D:
+
+- The article title is reproduced exactly and remains readable at thumbnail size.
+- The focal metaphor reflects the article, with a clear title-safe area and no infographic layout.
+- Any character uses the attached canonical reference and participates in the scene.
+- The deliverable is a horizontal PNG at the requested dimensions.

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Zhijun Visual"
+  display_name: "Zhijun Illustration"
   short_description: "Create labeled explainers and transparent illustration assets"
-  default_prompt: "Use $zhijun-visual to create a finished explanatory image or a transparent character, object, or decorative illustration in the Zhijun Visual manga-ink style."
+  default_prompt: "Use $zhijun-illustration to create a finished explanatory image or a transparent character, object, or decorative illustration in the Zhijun Illustration manga-ink style."
