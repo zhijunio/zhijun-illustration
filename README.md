@@ -1,122 +1,150 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Zhijun Illustration：漫画墨线、半调网点与克制配色的图像技能">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Zhijun Illustration: comic ink, halftone shading, and a restrained palette">
 </p>
 
 # Zhijun Illustration
 
-Zhijun Illustration 是一套用于制作漫画墨线风格视觉素材的图像技能，提供四种输出：能独立讲清概念的解释图、将中文内容拆成分镜的正文插图、可组合到其他版面的透明插画，以及用于博客头图和分享预览的文章封面。
+English | [简体中文](./README.zh-CN.md)
 
-可选角色是圆脸、黑色蓬松短发、白衬衫黑领带的标志性小人，以及胖胖的蓝色边牧。它们可以单独出现、组合出现或完全不出现；物件与装饰图不需要添加角色来维持风格。
+Zhijun Illustration is an image-generation skill for visuals in a consistent comic-ink style. It supports four outputs: standalone explainers, sequences of illustrations for Chinese articles, transparent assets for other layouts, and article covers for blog headers and social previews.
 
-## 能做什么
+All four modes include a character by default: the signature person with a round face, fluffy black hair, white shirt, and black tie; the plump blue Border Collie; or both, depending on the scene. Ask for no characters, objects only, or decorations only to omit them.
 
-### 解释图
+## What you can create
 
-用一张完整画面说明概念、机制、流程、对比或取舍。画面以具体物件和动作呈现关系，配少量准确短标签。默认使用浅蓝色 `#EEF6FC` 场景；如果生图工具无法可靠绘制文字，可先生成无字画面，再用确定性排版工具加字并检查最终合成图。
+### Explainers
 
-### 透明插画
+Explain a concept, mechanism, process, comparison, or tradeoff in one complete image. Concrete objects and actions show the relationship, supported by a few accurate labels. The default scene uses pale blue `#EEF6FC`. If the image generator cannot render text accurately, generate a scene without lettering, add exact labels with a typesetting tool, and inspect the final composite.
 
-制作人物、边牧、物件或装饰元素，供其他版面继续排版。优先保留生成器的原生透明通道；如果只能生成纯色背景，可使用项目附带的 `scripts/cutout.py` 去底。
+Suitable topics include the following. These are possible subjects, not a claim that every topic already has a generated example:
 
-### 正文插图
+| Topic | Example subjects | Visual focus |
+| --- | --- | --- |
+| Reasoning and decisions | Sunk cost, opportunity cost, survivorship bias, confirmation bias | Show the situation, reasoning, and consequence; make flawed reasoning visible when explaining a bias |
+| Learning and growth | The Feynman technique, deliberate practice, knowledge transfer, compounding | Show learning actions, feedback, and change instead of relying on character poses to express abstractions |
+| Technical concepts | Git branches, caching, message queues, rate limiting, retries, database indexes | Explain mechanisms through objects, paths, and states while preserving technical accuracy |
+| AI and agents | Task decomposition, multi-agent collaboration, tool calls, context management, human review | Clarify responsibilities, information flow, and how results are checked |
+| Projects and teamwork | Requirements clarification, code review, technical debt, handoffs, workflow bottlenecks | Show workflows, responsibilities, blockers, or the difference before and after a change |
+| Comparisons and tradeoffs | Sequential vs. parallel work, centralized vs. distributed work, speed vs. quality, automation vs. manual work | Compare benefits, costs, and suitable conditions without implying one option is always better |
 
-阅读中文文章后，先整理按文章逻辑推进的分镜 shot list，再逐镜生成独立的 16:9 白底 PNG。每镜表达一个认知重点，遵守统一的黑色漫画墨线、克制半调网点与亮蓝 `#61B2FB` 规则；小黑按内容需要出现，不作默认装饰。
+Use a process, causal relationship, before-and-after comparison, hierarchy, feedback loop, or branching structure to suit the topic. Each image focuses on one claim and defaults to a 4:3 landscape PNG. Characters use the project reference image and participate in the main action. Use dedicated diagram tools when you need precise data, dense connections, or editable nodes.
 
-### 文章封面
+### Transparent assets
 
-输入可以是 Markdown 文章源码或文章 URL。Markdown 会解析 front matter 标题与正文；URL 会抓取可访问页面并提取标题、正文，或在正文不足时读取摘要/description。根据实际获取的内容提炼一个主题隐喻，生成横版 PNG（默认 16:9），突出主视觉并预留标题安全区，确保缩略图可读。标题保持原文；文字生成不可靠时，先生成无字底图再用确定性排版叠加。角色按场景需要选择，并使用参考图。URL 无法访问或内容抽取不足时会说明失败，并请用户提供 Markdown 或正文，不会臆造内容。
+Create people, the Border Collie, objects, or decorative elements for use in other layouts. Preserve native transparency when the generator supports it. For images with a uniform background, use the bundled `scripts/cutout.py` to remove it.
 
-## 视觉语言
+### Article illustrations
 
-- 粗细变化明确的黑色漫画墨线，搭配克制的圆形半调网点。
-- 主蓝为 `#61B2FB`，用于边牧、重点物件和需要突出的信息；浅背景蓝为 `#EEF6FC`，用于解释图的大面积底色或轻量衬底。黑色用于主要轮廓和文字，白色与灰色半调用于留白和阴影。其他颜色只作少量语义强调，不取代蓝色主调。
-- 角色按内容需要出现，不作为默认装饰；物件保持清楚的轮廓和材质细节。
-- 避免 3D、光泽渐变、照片质感、无关杂物和水印。
-- 用户明确提出的主体、构图、文字、尺寸、格式和背景要求优先于技能默认值。
+Read a Chinese article, propose a shot list following its argument, and generate each shot as a separate 16:9 PNG on pure white. Each image conveys one key idea through black comic ink, restrained halftone shading, and bright blue `#61B2FB` accents. Include the person, dog, or both according to the content and make them participate in the scene. You can request no characters for an individual shot or the whole sequence.
 
-## 示例
+### Article covers
 
-### 解释图
+Provide Markdown article source or an article URL. Use an explicitly supplied title first; otherwise read the Markdown front-matter title, falling back to its first top-level heading. Ask for a title if none is available. For URLs, retrieve the headline and article body, or use the summary or description when the body is unavailable. Ask if the extracted headline is missing or ambiguous, and disclose when only a summary is available. Distill the available content into one visual metaphor and generate a horizontal PNG, 16:9 by default, with a clear focal image and space for the title.
+
+Preserve the exact article title and ensure the cover reads at thumbnail size. If generated lettering is unreliable, create the background first and typeset the title separately. Include a referenced character by default, or ask for a cover without characters. If the URL cannot be accessed or usable content cannot be extracted, request Markdown or article text instead of inventing content.
+
+## Visual style
+
+- Clear black comic-ink outlines with varied line weight. Add sparse circular halftone only where shading helps.
+- Bright blue `#61B2FB` for the dog, focal objects, and emphasis; pale blue `#EEF6FC` for explainer backgrounds or requested backing shapes. Article illustrations default to pure white. Black outlines and text, with white and gray halftone for space and shadow. Other colors provide occasional semantic accents with blue remaining the primary accent color.
+- Characters participate in the explanation by default. Omit them when requested or when the subject is explicitly limited to objects or decorations. A standalone character asset may feature the character itself as the subject. Objects retain clear silhouettes and material details.
+- Avoid 3D, glossy gradients, photorealism, unrelated clutter, and watermarks.
+- Explicit user requirements for subject, composition, text, size, format, and background take precedence over skill defaults.
+
+## Examples
+
+### Explainers
 
 <p align="center">
-  <img src="./examples/agent-workflow-square.png" width="32%" alt="主 Agent 分配任务并统一验收">
-  <img src="./examples/explainer-cost-comparison.png" width="32%" alt="分工清楚与重复处理的成本对比">
-  <img src="./examples/feedback-loop.png" width="32%" alt="输入、处理、结果与反馈组成的循环">
+  <img src="./examples/agent-workflow-square.png" width="32%" alt="A main agent assigns tasks and reviews the combined results">
+  <img src="./examples/explainer-cost-comparison.png" width="32%" alt="Cost comparison between clear division of work and repeated processing">
+  <img src="./examples/feedback-loop.png" width="32%" alt="A loop connecting input, processing, results, and feedback">
 </p>
 
 <p align="center">
-  <img src="./examples/pipeline-bottleneck.png" width="32%" alt="并行处理疏通任务瓶颈">
-  <img src="./examples/from-complex-to-clear.png" width="32%" alt="把复杂输入整理成清楚结果">
+  <img src="./examples/pipeline-bottleneck.png" width="32%" alt="Parallel processing relieves a task bottleneck">
+  <img src="./examples/from-complex-to-clear.png" width="32%" alt="Complex inputs organized into a clear result">
 </p>
 
-### 透明插画
+### Transparent assets
 
 <p align="center">
-  <img src="./examples/explore-folder-spotlight.png" width="49%" alt="放大镜从一排文件夹中找出黄色文件夹">
-  <img src="./examples/simplify-trim.png" width="49%" alt="剪刀剪去杂乱纸条并留下整齐文件">
+  <img src="./examples/explore-folder-spotlight.png" width="49%" alt="A magnifying glass finds a yellow folder among a row of folders">
+  <img src="./examples/simplify-trim.png" width="49%" alt="Scissors remove scattered paper strips and leave organized documents">
 </p>
 
-以上两张透明插画只包含物件，没有人物、边牧或文字。
+These two transparent illustrations demonstrate the objects-only option, without people, dogs, or text.
 
-### 正文插图
+### Article illustrations
 
 <p align="center">
-  <img src="./examples/version-sources.png" width="49%" alt="边牧站在版本来源示意图旁，图中展示项目配置、mise 配置文件与全局配置">
-  <img src="./examples/project-maintenance.png" width="49%" alt="边牧协助维护项目，画面展示项目工具版本与维护事项">
+  <img src="./examples/version-sources.png" width="49%" alt="The Border Collie beside a diagram of project, mise, and global configuration sources">
+  <img src="./examples/project-maintenance.png" width="49%" alt="The Border Collie helps maintain a project, showing tool versions and maintenance tasks">
 </p>
 
-### 文章封面
+### Article covers
 
 <p align="center">
-  <img src="./examples/mise-guide-cover.png" width="80%" alt="mise 文章封面：以工具版本管理为主题的横版插画">
+  <img src="./examples/mise-guide-cover.png" width="80%" alt="A landscape cover for a mise article about tool version management">
 </p>
 
-## 安装
+## Installation
 
-将本仓库提供给支持技能安装的 Agent，或运行：
+Give this repository to an agent that supports skill installation, or run:
 
 ```bash
 npx skills add zhijunio/zhijun-illustration
 ```
 
-安装后按宿主要求重新加载技能，再在请求中调用 `$zhijun-illustration`：
+Reload skills as required by your host, then invoke `$zhijun-illustration` in a request:
 
 ```text
-Use $zhijun-illustration to explain how the main Agent assigns work to subagents.
+Use $zhijun-illustration to explain how the main agent assigns work to subagents.
 Use short, exact Chinese labels.
 ```
 
 ```text
-用 $zhijun-illustration 画一个小人看蓝图，边牧坐在桌旁，并使用当前项目配色。
+Use $zhijun-illustration to explain Git branches: show shared history, independent commits, and a merge that preserves both histories. Point the main and feature labels at their respective commits.
 ```
 
 ```text
-用 $zhijun-illustration 画一个透明背景的文件夹和几张散开的纸，不要人物或狗。
+Use $zhijun-illustration to explain opportunity cost through an everyday choice: show what is chosen and what is given up, with a few accurate Chinese labels.
 ```
 
 ```text
-用 $zhijun-illustration 为这篇中文文章制作正文插图：先给出 shot list，再逐镜生成 16:9 白底 PNG。
-<粘贴文章>
+Use $zhijun-illustration to explain caching: show a cache hit returning directly, and a cache miss querying the data source and filling the cache.
 ```
 
 ```text
-用 `$zhijun-illustration` 根据这篇文章制作横版封面，默认 16:9 PNG。自动读取标题和正文，提炼一个视觉隐喻，并预留标题安全区。
-<粘贴 Markdown 文章源码，或提供文章 URL>
+Use $zhijun-illustration to draw the person looking at a blueprint with the Border Collie beside the desk. Use the current project's palette.
 ```
 
-## 配置与边界
+```text
+Use $zhijun-illustration to draw a folder and a few loose sheets of paper on a transparent background. No people or dogs.
+```
 
-技能无需额外配置，但宿主需要具备图像生成能力。检查生成结果最好还具备读图或查看图像元数据的能力；若工具不可用，应说明未能验证的部分。
+```text
+Use $zhijun-illustration to illustrate this Chinese article. Propose a shot list, then generate each shot as a 16:9 PNG on white.
+<Paste the article>
+```
 
-透明背景去除备用流程需要 Python 和 Pillow。脚本位置为 [`scripts/cutout.py`](./scripts/cutout.py)；运行命令前请确认 Pillow 已在当前环境中可用。提示词和参考图会发送给所选图像生成工具，费用与凭据由该工具决定。
+```text
+Use $zhijun-illustration to create a landscape cover for this article, defaulting to a 16:9 PNG. Read the title and body, distill one visual metaphor, and leave space for the title.
+<Paste Markdown article source or provide an article URL>
+```
 
-密集正文、精确表格和可编辑图表适合用确定性排版工具制作，不应交给图像生成器绘制。
+## Requirements and limits
 
-完整提示词结构、两种模式的操作步骤和交付检查标准见 [`SKILL.md`](./SKILL.md)。
+The skill needs no additional configuration, but the host must support image generation. Default character output also requires the bundled reference image and a generator that accepts it. If either is unavailable, obtain a usable reference, a supported tool, or agreement to omit characters before generating. Image inspection and metadata tools help verify results. If they are unavailable, report which checks could not be performed.
+
+The background-removal fallback requires Python and Pillow. The script is [`scripts/cutout.py`](./scripts/cutout.py); confirm Pillow is available before running it. Prompts and reference images are sent to the selected image-generation tool, which determines credentials and costs.
+
+Use deterministic layout tools for dense text, precise tables, and editable diagrams instead of asking the image generator to draw them.
+
+See [`SKILL.md`](./SKILL.md) for prompt construction, workflows for all four modes, and delivery checks.
 
 ## License
 
 [MIT](./LICENSE)
 
-本项目 forked 自 [oil-oil/oil-visual](https://github.com/oil-oil/oil-visual)。项目插画创作参考了 [helloianneo/ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations/)。
-
+Forked from [oil-oil/oil-visual](https://github.com/oil-oil/oil-visual). The illustrations draw inspiration from [helloianneo/ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations/).
