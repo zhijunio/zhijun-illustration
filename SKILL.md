@@ -1,11 +1,13 @@
 ---
-name: oil-visual
-description: "制作统一漫画墨线风格的解释图与透明插画素材，可单独绘制眼镜线条人物、暖黄色牧羊犬、两者组合，或同风格的物件与装饰元素。当用户需要概念、机制、流程、对比的完整解释画面，或可复用的排版插图时使用；不用于普通代码图表、照片处理或无关品牌视觉。"
+name: zhijun-visual
+description: "制作统一漫画墨线风格的解释图与透明插画素材，可单独绘制标志性小人、边牧、两者组合，或同风格的物件与装饰元素。当用户需要概念、机制、流程、对比的完整解释画面，或可复用的排版插图时使用；不用于普通代码图表、照片处理或无关品牌视觉。"
 ---
 
-# Oil Visual
+# Zhijun Visual
 
-Create raster visuals in one shared manga-ink language. Choose one output mode before generating; do not mix the two production paths.
+Create raster visuals in one shared manga-ink language. Choose one output mode before generating; do not mix the production paths.
+
+Follow explicit user requirements for subject, composition, wording, dimensions, format, and background over defaults below. Apply the shared visual language where it does not conflict with those requirements.
 
 ## Choose the output mode
 
@@ -13,10 +15,23 @@ Create raster visuals in one shared manga-ink language. Choose one output mode b
 
 Use when the image must explain a concept, mechanism, workflow, comparison, or tradeoff by itself.
 
-- Deliver a complete PNG or WebP with a finished off-white scene.
-- Generate every essential title and label directly inside the bitmap.
+- Deliver a complete PNG or WebP with a finished pale-blue scene using `#EEF6FC` as the background color.
+- Include every essential title and label in the final bitmap, using the generator when it can render them reliably.
 - Make the relation visible through objects, paths, states, or repeated materials; labels identify the evidence but do not replace it.
-- Do not generate an unlabeled base and add essential words in a separate rendering step.
+- If exact text is unreliable in the generator, generate a text-free scene and add exact labels with a deterministic layout tool. Inspect the final composite; never deliver an unlabeled base when labels are essential.
+
+### Mode C — Xiaohei article illustrations
+
+Use when the user wants Chinese article or content turned into a sequence of editorial body illustrations.
+
+- Read the full supplied article (or the provided excerpt) before planning. Extract its thesis, reader's starting assumption, key judgment or turning point, causal/process structure, and ending implication. Select only visualizable cognitive anchors that advance the article; do not assign one image per paragraph or repeat the same point.
+- Propose a shot list before generation. Unless the user specifies a count, aim for 4–8 shots for a full article and fewer for a short excerpt. Order shots by the article's reasoning, not by visual variety. For each shot record: number and placement (section/paragraph after which it belongs), anchor/theme, one-sentence takeaway, visual structure (e.g. comparison, workflow, state, layering, route, metaphor), visible action and concrete objects, composition/focal hierarchy, optional exact short Chinese label, and why this image earns a place. Keep labels optional and concise.
+- Make each shot communicate one cognitive move through a single readable scene: one main action or relationship, one focal subject, and only supporting objects needed to understand it. Prefer a fresh, concrete physical metaphor when it clarifies an abstract claim; avoid generic card grids, slide layouts, multi-panel summaries, and decorative character posing. Do not turn article prose into image text.
+- Generate each approved shot as its own 16:9 PNG on a pure white background: no paper texture, beige, shadows, or gradients. Use fine black hand-drawn linework with slight wobble and generous whitespace; the subject should occupy about 40–60% of the frame. Keep the overall illustration in the project's manga-ink style, with blue as the main color and only a few red, orange, or blue handwritten Chinese annotations for local emphasis, never large areas of fill. Keep labels short, accurate, and sparse; avoid sentences and inspect generated text for misspellings.
+- Give each image one core action, structure, state, or metaphor. For each shot, choose the person, the dog, or both according to the article content and scene; do not default to the dog. The selected character or characters from `assets/readme/hero-character.png` must participate in that image's core action, not serve as decoration. Keep the result quirky and inventive but clean, never childish or cutesy. Do not introduce a black cat, other people, or new mascots.
+- Whenever a shot includes the person or the Border Collie, attach `assets/readme/hero-character.png` to the image generator as a visual reference and explicitly instruct it to preserve the referenced character design. Never replace or substitute the referenced character with a character recreated from text alone. If the generator cannot accept image references, explain the limitation and do not generate a substitute character.
+- Inspect every image against its shot brief. Confirm the single idea reads quickly, sequence order tracks the article logic, visual metaphor is coherent, exact labels (if any) are correct and minimal, no stray text/title/decorations appear, dimensions are 16:9, and the background is pure white. Regenerate only failed shots with a targeted correction, preserving the established visual language.
+- Save approved files in a clearly named article-illustration folder when a destination is available. Report the shot list, generated image paths, and any checks that could not be performed.
 
 ### Mode B — transparent illustration
 
@@ -27,16 +42,16 @@ Use when a character, object, or decorative illustration will be composed into a
 - Preserve native alpha when it is clean. For a chroma-key source, remove the background with the bundled `scripts/cutout.py`. Deliver a transparent PNG in either case.
 - Keep the transparent artwork as a reusable visual asset; the surrounding layout supplies the title and explanatory copy.
 
-If the destination is unclear, choose Mode A when the image itself must communicate the idea and Mode B when another layout will carry the explanation.
+If the destination is unclear, choose Mode A when one image must explain the idea, Mode C for article shot sequences, and Mode B when another layout will carry the explanation.
 
 ## Shared visual language
 
 - Draw confident black manga/comic ink outlines with varied line weight and restrained circular halftone screentone.
-- Treat the recurring characters as optional subjects, not a required pair. When a person is selected, draw the minimal stick-figure protagonist with a round head, thin round glasses, dot eyes, a simple smile, and thin line-drawn limbs; when a dog is selected, draw the chubby warm-yellow Border Collie. Select characters only when requested or when they visibly help explain the claim; never add them merely to signal the style.
+- Treat the recurring characters as optional subjects, not a required pair. When either character is selected, use `assets/readme/hero-character.png` as the canonical character reference and preserve its design and visual style. The person and blue Border Collie may appear separately or together. Select characters only when requested or when they visibly help explain the claim; never add them merely to signal the style.
 - For object-only artwork, carry the same style through clear silhouettes, varied ink line weight, restrained circular halftone, and simple material details. Do not add a person, dog, or face to make an object feel on-brand.
 - When characters are present, keep them secondary to the subject's evidence or action unless the character itself is the requested subject.
-- Use black, white, and halftone gray as the base. Use warm yellow for the dog when present; without the dog, warm yellow may appear as a small light patch or sparse star accent, but is not required.
-- Add at most two muted semantic colors. Common mapping: blue = input/content, orange = action/warning/cost, purple = process, green = successful result.
+- Use bright blue `#61B2FB` as the primary blue for the dog, focal objects, and emphasis. Use pale blue `#EEF6FC` as the background for finished explainer scenes and subtle backing areas. Keep black for outlines and text, with white and halftone gray for negative space and shadow. Other colors may appear sparingly as semantic accents, with no more than two muted accent colors; they must not displace blue as the dominant color.
+- Keep semantic accents subordinate to blue. When useful, map blue shades to input/content, orange to action/warning/cost, purple to process, and green to successful result.
 - Avoid 3D, glossy gradients, photorealism, wobbly sketch lines, generic card grids, dashboards, unrelated clutter, and watermarks. Deliberately requested decorative elements are valid subjects.
 
 ## Mode A workflow — explanatory image
@@ -56,6 +71,8 @@ labels: exact short strings plus the evidence surface for each label
 
 Show the input, action or relation, and result. Keep one dominant focal action and no more than three major visual regions. For multiple steps, use a simple left-to-right or top-to-bottom sequence.
 
+Unless the user specifies otherwise, use a 4:3 landscape canvas at the generator's highest practical resolution for Mode A. For Mode B, use a 16:9 canvas with a clean white background. For Mode C, use a square canvas with generous transparent padding. Prefer PNG for text or transparency; WebP is suitable for opaque images when smaller files matter.
+
 ### 2. Design the labels
 
 - Prefer 2–6 labels. Use more only when the explanation truly needs them.
@@ -63,6 +80,7 @@ Show the input, action or relation, and result. Keep one dominant focal action a
 - Place every label on or immediately beside its evidence surface, such as a desk nameplate, task sheet, folder tab, machine, meter, lane, or result document.
 - Use modern Chinese sans-serif typography, medium or bold, large enough to read at the intended display size.
 - Do not turn body copy, commands, tables, or long paragraphs into image text. Use a deterministic layout method when dense or editable text is required.
+- If the generator cannot reliably render exact labels, generate the scene without text and add labels with a deterministic layout tool; inspect the final composited bitmap.
 
 Add this block to the generation prompt:
 
@@ -90,7 +108,7 @@ Use this order:
 Mode A style anchor:
 
 ```text
-Professional editorial manga/comic ink illustration. Clean confident black ink outlines with varied line weights, expressive but controlled. Use classic circular halftone screentone for gray and shadow areas. Render only the selected characters and objects; do not add a protagonist or dog automatically. Use an off-white lightly textured real environment, not a blank white canvas. Typography is modern sans-serif, medium or bold, large and readable. Color is restrained: black, white, halftone gray, warm yellow when useful, plus at most two muted semantic accent colors. No 3D, no glossy gradients, no photorealism, no generic card grid, no dashboard, no unrelated clutter, no tiny text, no long paragraphs, no watermark.
+Professional editorial manga/comic ink illustration. Clean confident black ink outlines with varied line weights, expressive but controlled. Use classic circular halftone screentone for gray and shadow areas. Render only the selected characters and objects; do not add a protagonist or dog automatically. Use a lightly textured real environment with pale-blue #EEF6FC backgrounds. Use bright blue #61B2FB as the primary blue on the dog, focal objects, and emphasis. Keep outlines and text black, with white and halftone gray for negative space and shadows. Typography is modern sans-serif, medium or bold, large and readable. Use at most two muted semantic accent colors, subordinate to blue. No 3D, no glossy gradients, no photorealism, no generic card grid, no dashboard, no unrelated clutter, no tiny text, no long paragraphs, no watermark.
 ```
 
 ### 4. Inspect and retry
@@ -98,7 +116,9 @@ Professional editorial manga/comic ink illustration. Clean confident black ink o
 1. Inspect the output at original resolution.
 2. Compare every label with the brief character by character. Confirm that each appears exactly once and that no stray text was added.
 3. Reject missing, duplicated, invented, or misspelled labels.
-4. Regenerate with one targeted correction while repeating all scene and style invariants. Do not conceal an error with a separate text layer.
+4. Regenerate with one targeted correction while repeating all scene and style invariants. For text errors, use deterministic layout instead when available.
+
+After two targeted retries still fail, stop generating variants. Preserve the best source, report the remaining defect, and use deterministic text layout for label errors when available. Regenerate a visibly uneven chroma-key source instead of applying increasingly aggressive cutout settings.
 
 Use this retry instruction:
 
@@ -124,9 +144,11 @@ with varying line weights, thick for contours and thin for details, not wobbly
 or sketchy. Use classic circular halftone screentone dot patterns for gray and
 shadow areas. Give characters and objects the same clear silhouette and ink
 language. Color usage is extremely restrained: mostly black, white, and gray
-halftone; warm yellow on the dog when present, or as an optional small light
-patch or sparse star accent when the dog is absent. Use no more than two muted
-semantic accent colors. Render only the requested subjects.
+halftone. Use bright blue #61B2FB as the primary blue for the dog and focal
+details. Preserve the transparent background; use #EEF6FC only for requested
+backing shapes.
+Keep outlines black and use no more than two muted semantic accent colors,
+subordinate to blue. Render only the requested subjects.
 Do not let halftone, ink, props, or the subject touch the image border. Keep
 generous padding. No text, no watermark. PNG format.
 ```
@@ -154,7 +176,7 @@ gradient, texture, noise, speckles, shadows, floor plane, or lighting variation.
 
 ### 4. Remove a chroma-key background only
 
-Skip this step for clean native-alpha output. For a uniform chroma-key source, install Pillow if the active Python environment does not have it, then run:
+Skip this step for clean native-alpha output. For a uniform chroma-key source, check whether Pillow is available in the active Python environment. If it is missing, report the dependency and ask before installing it. Then run:
 
 ```bash
 python3 scripts/cutout.py source.png transparent.png
@@ -173,7 +195,7 @@ The script samples the image border, builds a soft alpha matte from color distan
 ### 5. Validate the transparent result
 
 - Confirm the output is RGBA and all four corners have alpha `0`.
-- Confirm every requested subject remains complete. Check glasses and thin limbs for a person, ears and tail for a dog, and narrow contours or small details for an object.
+- Confirm every requested subject remains complete. Check the person's face, hair, shirt, tie, and limbs; check the dog's ears and tail; and check narrow contours or small details on objects.
 - Check for a gray fringe at 100% zoom.
 - Confirm internal white and halftone areas were not erased.
 - Regenerate the source instead of forcing the algorithm when the background is visibly uneven.
@@ -187,12 +209,22 @@ The script samples the image border, builds a soft alpha matte from color distan
 
 ## Quality gate
 
+Inspect the final output with available image and metadata tools. If those tools are unavailable, perform the checks that are possible and report what could not be verified; never claim an unperformed check passed.
+
 For every output:
 
 - The subject is recognizable in about 3 seconds.
 - When the output explains something, the main action or relation is clear in about 10 seconds.
 - Only requested characters appear; when present, they serve the subject rather than becoming generic decoration.
-- Line work and halftone remain consistent; warm yellow and semantic accents follow the selected subjects and meaning.
+- Line work and halftone remain consistent; blue stays dominant and semantic accents remain restrained.
+
+For Mode C:
+
+- The shot list selects distinct cognitive anchors, states each shot's takeaway and placement, and follows the article's reasoning.
+- Each PNG has a pure white background with no texture, beige, shadow, or gradient; fine, slightly wobbly black hand-drawn linework; generous whitespace; and a subject occupying about 40–60% of the frame.
+- Every image has one core action, structure, state, or metaphor. The person, dog, or both are chosen for that shot based on its article content and scene; confirm each selected character comes from and matches the attached `assets/readme/hero-character.png` reference and participates in the core idea. Do not replace the reference character; no black cat, other people, or new mascots appear.
+- Red, orange, and blue handwritten Chinese annotations are few and local. Verify labels are short, accurate, sparse, and free of generated typos; ensure the image feels quirky and inventive but clean, not childish or cutesy.
+- Every generated shot is checked against its brief, including sequence fit, legibility, exact labels, dimensions, and background.
 
 For Mode A:
 
